@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Always Together 💞</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      width: 90%;
+      max-width: 450px;
+      border-radius: 25px;
+      padding: 30px 25px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .bubu-dudu {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .bubu-dudu img {
+      width: 70px;
+      height: 70px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 2px solid #ff4d6d;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: 0.3s ease;
+    }
+    .bubu-dudu img:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+    .message {
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s ease;
+      margin: 6px;
+    }
+    .btn:hover {
+      background: #e63b5c;
+      transform: scale(1.05);
+    }
+    .hidden {
+      display: none;
+    }
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: #ff4d6d;
+      border-radius: 50%;
+      position: absolute;
+    }
+    .heart::before {
+      top: -9px;
+      left: 0;
+    }
+    .heart::after {
+      left: -9px;
+      top: 0;
+    }
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+    footer {
+      margin-top: 15px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts"></div>
+  <div class="container">
+    <h1>Always Together 💞</h1>
+    <p class="subtitle">Miles apart, hearts connected</p>
+    <div class="bubu-dudu">
+      <div style="font-size:2rem;">❤️</div>
+      <div style="font-size:2rem;">😊</div>
+      <div style="font-size:2rem;">🤗</div>
+      <div style="font-size:2rem;">💞</div>
+    </div>
+    <p class="message" id="mainMessage">
+      Even though we can’t celebrate together today, my heart is always with you. 💖
+      Distance may separate our hands, but it can never separate our souls.
+    </p>
+    <button class="btn" onclick="showSurprise()">Open My Feelings 💌</button>
+    <button class="btn hidden" id="nextBtn" onclick="showMore()">One More Message 🌍</button>
+    <p class="message hidden" id="surpriseMessage">
+      Every night, I look at the same moon and feel closer to you. 🌙
+      You are my strength, my smile, and my forever.
+    </p>
+    <p class="message hidden" id="finalMessage">
+      Will you be my Valentine? 💝
+    </p>
+    <div id="choiceSection" class="hidden">
+      <button class="btn" onclick="sayYes()">Yes 💖</button>
+      <button class="btn" onclick="sayNo()">No 💔</button>
+    </div>
+    <p class="message hidden" id="yesMsg">Yayyy! 😍💞 You made me the happiest person! 💕</p>
+    <p class="message hidden" id="noMsg">🥺💔 Please say yes… I promise to love you forever 😢🙏</p>
+    <footer>
+      Made with love for us 💕
+    </footer>
+  </div>
+  <script>
+    function showSurprise() {
+      document.getElementById("surpriseMessage").classList.remove("hidden");
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+    function showMore() {
+      document.getElementById("finalMessage").classList.remove("hidden");
+      document.getElementById("choiceSection").classList.remove("hidden");
+    }
+    function sayYes() {
+      document.getElementById("yesMsg").classList.remove("hidden");
+      document.getElementById("noMsg").classList.add("hidden");
+    }
+    function sayNo() {
+      document.getElementById("noMsg").classList.remove("hidden");
+      document.getElementById("yesMsg").classList.add("hidden");
+    }
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      heart.style.width = heart.style.height = Math.random() * 12 + 10 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 450);
+  </script>
+</body>
+</html>
